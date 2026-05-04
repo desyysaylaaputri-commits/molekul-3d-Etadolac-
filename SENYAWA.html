@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Molekul Etodolac</title>
+
+<script src="https://3Dmol.csb.pitt.edu/build/3Dmol-min.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    background: black;
+  }
+  #viewer {
+    width: 100vw;
+    height: 100vh;
+  }
+</style>
+</head>
+<body>
+
+<div id="viewer"></div>
+
+<script>
+let viewer = $3Dmol.createViewer("viewer", {
+  backgroundColor: "black"
+});
+
+fetch("Conformer3D_COMPOUND_CID_3308.sdf")
+  .then(res => res.text())
+  .then(data => {
+
+    let model = viewer.addModel(data, "sdf");
+
+    // 🔥 BIKIN IKATAN LEBIH PANJANG (seperti gambar kamu)
+    let atoms = model.selectedAtoms({});
+    atoms.forEach(a => {
+      a.x *= 1.5;
+      a.y *= 1.5;
+      a.z *= 1.5;
+    });
+
+    // 🎨 STYLE mirip gambar
+    viewer.setStyle({}, {
+      stick: {
+        radius: 0.18,
+        colorscheme: "default"
+      },
+      sphere: {
+        scale: 0.32
+      }
+    });
+
+    viewer.zoomTo();
+    viewer.render();
+  });
+</script>
+
+</body>
+</html>
